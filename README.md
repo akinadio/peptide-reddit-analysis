@@ -1,6 +1,6 @@
 # Self-reported use and perception of peptide therapy on Reddit
 
-Code for *Self-Reported Use and Perception of Peptide Therapy: A Cross-Sectional Analysis of Over One Million Online Discussions*.
+Code for *Self-Reported Use and Perception of Peptide Therapy: A Cross-Sectional Analysis of Online Discussions*.
 
 The pipeline retrieves public posts and comments from eight peptide-focused and biohacking Reddit communities,
 extracts 44 structured fields from each record with large language models, and produces every number, table and
@@ -22,7 +22,7 @@ figure reported in the paper.
 | 5 | `05_build_dataset.py` | Classifies peptides, applies the exclusions in order and keeps one record per user → `<run>/flow.json` |
 | 6 | `06_analyze.py` | All reported statistics, Table 1, Table 2 and figure data → `<run>/results.json` |
 | 7 | `07_figures.py` | Figures 1–3 and Supplementary Figure 1 (record flow) |
-| 8 | `08_validation.py` | Model agreement, omissions, adjudication and manual-review agreement → `<run>/validation.json` |
+| 8 | `08_validation.py` | Model agreement, omissions and adjudication → `<run>/validation.json` |
 
 Shared definitions: `config.py` (paths, communities, study period, models, compared fields), `corpus.py` (corpus loading,
 account and duplicate exclusions), `prompt.py` (prompt and schema), `definitions.py` (peptide categories, adverse-event
@@ -73,8 +73,6 @@ python 05_build_dataset.py
 python 06_analyze.py
 python 07_figures.py
 python 08_validation.py agreement
-python 08_validation.py sample       # then review the records and save <run>/manual_review_completed.csv
-python 08_validation.py score
 ```
 
 To run on the public sample instead of the full corpus, prefix each command with `CORPUS=data/sample_100k.csv`,

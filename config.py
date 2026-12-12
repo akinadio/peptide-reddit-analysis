@@ -75,8 +75,5 @@ def manifest(**updates):
 # Accounts excluded from analysis (deleted accounts, AutoModerator, bots, moderator teams)
 BOT_REGEX = r"(?i)(^AutoModerator$|bot$|-ModTeam$|^\[deleted\]$)"
 
-# Manual review of the extraction (08_validation.py)
-REVIEW_N, REVIEW_SEED = 500, 2026
-
 # Values treated as "not addressed"
 NULLS = {"", "null", "unknown", "not_applicable", "not_mentioned", "none", "n/a", "not_stated", "nan", "[]"}
